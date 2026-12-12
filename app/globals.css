@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf8f2;
+  --color-paper: #fffdf7;
+  --color-ink: #171614;
+  --color-ink-soft: #57544b;
+  --color-line: #d9d4c5;
+  --color-sage: #b5c996;
+  --color-sage-deep: #5d773d;
+  --color-sage-soft: #e5ecd5;
+  --color-pink: #f8d2e0;
+  --color-pink-deep: #a83f66;
+  --color-lime: #d9f26b;
+  --color-mint: #2fbf7f;
+  --color-danger: #a8312f;
+  --color-danger-soft: #fbe6e4;
+
+  --radius-card: 1.125rem;
+
+  --shadow-pixel: 5px 5px 0 0 var(--color-ink);
+  --shadow-pixel-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-pixel-lg: 8px 8px 0 0 var(--color-ink);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-pixel: var(--font-silkscreen);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-sage);
+    background-image: radial-gradient(
+      rgba(23, 22, 20, 0.18) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-pink);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* The cream "postcard" that holds the whole site, framed by the sage page. */
+.page-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  background-color: var(--color-cream);
+  border-inline: 1px solid rgba(23, 22, 20, 0.22);
+}
+
+@media (min-width: 1024px) {
+  .page-frame {
+    margin-block: 26px;
+    border: 1.5px dashed rgba(23, 22, 20, 0.55);
+    box-shadow: 12px 12px 0 0 rgba(23, 22, 20, 0.14);
+  }
+}
+
+/* Graph-paper texture used behind hero and feature sections. */
+.paper-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(23, 22, 20, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(23, 22, 20, 0.055) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center top;
+}
+
+/* Highlight marker behind inline words, like the reference headings. */
+.highlight {
+  padding-inline: 0.14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.highlight-pink {
+  background: linear-gradient(
+    to bottom,
+    transparent 52%,
+    var(--color-pink) 52%,
+    var(--color-pink) 94%,
+    transparent 94%
+  );
+}
+
+.highlight-sage {
+  background: linear-gradient(
+    to bottom,
+    transparent 52%,
+    var(--color-sage) 52%,
+    var(--color-sage) 94%,
+    transparent 94%
+  );
+}
+
+/* Scrolling skill strip. */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 34s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee {
+    animation: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Chunky pixel-style button press. */
+.press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.press:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+}
+
+.press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+/* Small outlined chip used for tools and tags. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(23, 22, 20, 0.5);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  background-color: var(--color-paper);
+  white-space: nowrap;
+}
+
+/* Accessible skip link. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Placeholder box for content the CV does not provide. */
+.placeholder {
+  border: 1.5px dashed rgba(23, 22, 20, 0.45);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(23, 22, 20, 0.035) 0 6px,
+    transparent 6px 12px
+  );
+  border-radius: 10px;
+}
