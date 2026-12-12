@@ -7,9 +7,12 @@ function adminPassword() {
   return process.env.ADMIN_PASSWORD || "";
 }
 
-function adminSecret() {
-  // Falls back to an ephemeral secret in development so the app still runs.
-  return process.env.ADMIN_SECRET || "dev-only-insecure-admin-secret";
+function adminSecret(): string {
+  const configured = process.env.ADMIN_SECRET;
+  if (configured) return configured;
+  // In production a missing secret must fail closed, never fall back.
+  if (process.env.NODE_ENV === "production") return "";
+  return "dev-only-insecure-admin-secret";
 }
 
 function sign(payload: string) {
@@ -39,6 +42,7 @@ export function createSessionToken() {
 
 export function verifySessionToken(token: string | undefined | null) {
   if (!token) return false;
+  if (!adminSecret()) return false;
 
   const parts = token.split(".");
   if (parts.length !== 3) return false;

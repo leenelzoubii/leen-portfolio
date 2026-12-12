@@ -4,12 +4,20 @@ import {
   SESSION_MAX_AGE_SECONDS,
   checkPassword,
   createSessionToken,
+  isAdminConfigured,
 } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  if (!isAdminConfigured()) {
+    return NextResponse.json(
+      { ok: false, message: "Admin access is not configured on this deployment." },
+      { status: 500 },
+    );
+  }
+
   const body = (await request.json().catch(() => null)) as
     | { password?: unknown }
     | null;
