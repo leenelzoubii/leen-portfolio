@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
-import { sendConfirmation, sendOwnerNotification } from "@/lib/email";
-import { saveRequest } from "@/lib/store";
+import {
+  isEmailConfigured,
+  sendConfirmation,
+  sendOwnerNotification,
+} from "@/lib/email";
+import { isStorageConfigured, saveRequest } from "@/lib/store";
 import { requestSchema, toFieldErrors } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -26,6 +30,23 @@ function isRateLimited(ip: string) {
 }
 
 export async function POST(request: Request) {
+  // Never accept a request that cannot be delivered or stored. In development
+  // the in-memory store and skipped emails are acceptable; in production they
+  // are not, so fail loudly with a useful fallback instead.
+  if (
+    process.env.NODE_ENV === "production" &&
+    (!isEmailConfigured() || !isStorageConfigured())
+  ) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          "The request form is not fully configured on this deployment yet. Please email me directly instead — the address is shown in the footer and on the freelance page.",
+      },
+      { status: 503 },
+    );
+  }
+
   const contentType = request.headers.get("content-type") ?? "";
   if (!contentType.includes("application/json")) {
     return NextResponse.json(

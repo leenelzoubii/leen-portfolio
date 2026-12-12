@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
 import { ArrowUpRightIcon } from "./icons";
@@ -10,14 +11,22 @@ const tones = {
   ink: "bg-ink text-cream",
 } as const;
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  index = 0,
+}: {
+  project: Project;
+  index?: number;
+}) {
   return (
     <Link
       href={`/projects/${project.slug}`}
+      data-reveal
+      style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
       className="group block h-full rounded-card focus-visible:outline-offset-4"
       aria-label={`${project.title} — ${project.subtitle}`}
     >
-      <article className="flex h-full flex-col rounded-card border-2 border-ink bg-paper p-5 shadow-pixel-sm transition-all duration-150 group-hover:-translate-y-0.5 group-hover:shadow-pixel sm:p-6">
+      <article className="card-lift flex h-full flex-col rounded-card border-2 border-ink bg-paper p-5 shadow-pixel-sm sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <span
             className={cn(

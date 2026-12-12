@@ -23,7 +23,7 @@ export function SiteFooter() {
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/40 bg-paper px-3 py-1.5 text-xs font-semibold">
             <span
               aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-mint"
+              className="availability-dot h-2 w-2 rounded-full bg-mint"
             />
             {site.availability}
           </p>

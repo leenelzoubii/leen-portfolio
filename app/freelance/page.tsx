@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { FreelanceForm } from "@/components/freelance-form";
 import { PixelWindow } from "@/components/pixel-window";
@@ -43,12 +44,20 @@ export default function FreelancePage() {
   return (
     <>
       <section className="paper-grid border-b-2 border-ink px-4 py-12 sm:px-6 md:px-8 md:py-16">
-        <SectionLabel tone="pink">Level 03 — New quest</SectionLabel>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.02] font-bold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+        <div className="hero-in" style={{ animationDelay: "0ms" }}>
+          <SectionLabel tone="pink">Level 03 — New quest</SectionLabel>
+        </div>
+        <h1
+          className="hero-in mt-4 max-w-3xl font-display text-4xl leading-[1.02] font-bold tracking-[-0.03em] sm:text-5xl lg:text-6xl"
+          style={{ animationDelay: "70ms" }}
+        >
           Tell me about{" "}
           <span className="highlight highlight-pink">your project</span>.
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
+        <p
+          className="hero-in mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg"
+          style={{ animationDelay: "140ms" }}
+        >
           Share the problem, the outcome you want and your budget range. You
           will receive an automatic confirmation email, and I will reply
           personally if I can help.
@@ -56,7 +65,7 @@ export default function FreelancePage() {
       </section>
 
       <div className="grid gap-10 px-4 py-10 sm:px-6 md:px-8 md:py-14 lg:grid-cols-[1fr_340px] lg:gap-12">
-        <div>
+        <div className="hero-in" style={{ animationDelay: "200ms" }}>
           <FreelanceForm />
           <p className="mt-4 text-xs leading-relaxed text-ink-soft">
             Your details are used only to reply to this request. They are stored
@@ -72,7 +81,11 @@ export default function FreelancePage() {
           </p>
         </div>
 
-        <aside className="space-y-5">
+        <aside
+          className="space-y-5"
+          style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          data-reveal
+        >
           <PixelWindow title="How it works" tone="sage" contentClassName="p-4">
             <ol className="space-y-3 text-sm">
               {steps.map((step, index) => (

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { AnimatedStat } from "@/components/animated-stat";
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from "@/components/icons";
 import { Marquee } from "@/components/marquee";
-import { PixelAvatar } from "@/components/pixel-avatar";
 import { PixelWindow } from "@/components/pixel-window";
+import { ProfilePhoto } from "@/components/profile-photo";
 import { ProjectCard } from "@/components/project-card";
 import { SectionLabel } from "@/components/section-label";
 import { projects } from "@/content/projects";
@@ -34,59 +36,86 @@ export default function HomePage() {
         <div className="px-4 pt-10 pb-12 sm:px-6 md:px-8 md:pt-14 md:pb-16 lg:pb-20">
           <div className="grid items-start gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div
+                className="hero-in flex flex-wrap items-center gap-2"
+                style={{ animationDelay: "0ms" }}
+              >
                 <SectionLabel>Level 01 — Meet the player</SectionLabel>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/30 bg-paper px-2.5 py-1 text-[11px] font-semibold">
-                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-mint" />
+                  <span
+                    aria-hidden="true"
+                    className="availability-dot h-2 w-2 rounded-full bg-mint"
+                  />
                   Available for freelance
                 </span>
               </div>
 
-              <h1 className="mt-5 font-display text-[2.7rem] leading-[0.95] font-bold tracking-[-0.03em] sm:text-6xl lg:text-[4.3rem]">
+              <h1
+                className="hero-in mt-5 font-display text-[2.7rem] leading-[0.95] font-bold tracking-[-0.03em] sm:text-6xl lg:text-[4.3rem]"
+                style={{ animationDelay: "70ms" }}
+              >
                 Data scientist,{" "}
                 <span className="highlight highlight-pink">AI engineer</span>{" "}
                 &amp;{" "}
                 <span className="highlight highlight-sage">designer</span>.
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+              <p
+                className="hero-in mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg"
+                style={{ animationDelay: "140ms" }}
+              >
                 {site.shortBio}
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div
+                className="hero-in mt-7 flex flex-wrap gap-3"
+                style={{ animationDelay: "210ms" }}
+              >
                 <Link
                   href="/freelance"
-                  className="press inline-flex items-center gap-2 rounded-full border-2 border-ink bg-pink px-5 py-3 text-sm font-bold shadow-pixel-sm"
+                  className="press group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-pink px-5 py-3 text-sm font-bold shadow-pixel-sm"
                 >
                   Start a freelance project
-                  <ArrowUpRightIcon className="h-4 w-4" />
+                  <ArrowUpRightIcon className="arrow-nudge h-4 w-4" />
                 </Link>
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-5 py-3 text-sm font-bold transition-colors hover:bg-sage-soft"
+                  className="group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-5 py-3 text-sm font-bold transition-colors hover:bg-sage-soft"
                 >
                   Explore projects
-                  <ArrowRightIcon className="h-4 w-4" />
+                  <ArrowRightIcon className="arrow-nudge h-4 w-4" />
                 </Link>
               </div>
 
-              <p className="mt-6 font-pixel text-[9px] tracking-[0.16em] uppercase text-ink-soft">
+              <p
+                className="hero-in mt-6 font-pixel text-[9px] tracking-[0.16em] uppercase text-ink-soft"
+                style={{ animationDelay: "280ms" }}
+              >
                 {site.currentRole} · {site.location}
               </p>
             </div>
 
-            <div className="relative mx-auto w-full max-w-md lg:mx-0">
+            <div
+              className="hero-in relative mx-auto w-full max-w-md lg:mx-0"
+              style={{ animationDelay: "120ms" }}
+            >
               <span
                 aria-hidden="true"
-                className="absolute -top-3 -right-2 z-10 rotate-3 rounded-md border-2 border-ink bg-lime px-2 py-1 font-pixel text-[9px] tracking-[0.08em] uppercase shadow-pixel-sm sm:-right-4"
+                className="floaty absolute -top-3 -right-2 z-10 rounded-md border-2 border-ink bg-lime px-2 py-1 font-pixel text-[9px] tracking-[0.08em] uppercase shadow-pixel-sm sm:-right-4"
+                style={
+                  {
+                    "--float-tilt": "3deg",
+                    "--float-delay": "0ms",
+                  } as CSSProperties
+                }
               >
                 1st of 50+ teams
               </span>
 
               <PixelWindow title="Player card" tone="pink">
                 <div className="flex items-center gap-4">
-                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-ink">
-                    <PixelAvatar className="h-full w-full" />
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-ink shadow-pixel-sm">
+                    <ProfilePhoto sizes="96px" priority position="50% 24%" />
                   </div>
                   <div>
                     <p className="font-pixel text-[9px] tracking-[0.14em] uppercase text-ink-soft">
@@ -119,7 +148,13 @@ export default function HomePage() {
 
               <span
                 aria-hidden="true"
-                className="absolute -bottom-4 -left-3 -rotate-6 rounded-md border-2 border-ink bg-cream px-2 py-1 font-pixel text-[9px] tracking-[0.08em] uppercase shadow-pixel-sm"
+                className="floaty absolute -bottom-4 -left-3 rounded-md border-2 border-ink bg-cream px-2 py-1 font-pixel text-[9px] tracking-[0.08em] uppercase shadow-pixel-sm"
+                style={
+                  {
+                    "--float-tilt": "-6deg",
+                    "--float-delay": "700ms",
+                  } as CSSProperties
+                }
               >
                 IELTS 8.0 · English
               </span>
@@ -141,7 +176,10 @@ export default function HomePage() {
       />
 
       <section className="border-b-2 border-ink px-4 py-12 sm:px-6 md:px-8 md:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div
+          className="flex flex-wrap items-end justify-between gap-4"
+          data-reveal
+        >
           <div>
             <SectionLabel tone="sage">Missions</SectionLabel>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
@@ -155,23 +193,23 @@ export default function HomePage() {
           </div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline"
           >
             View all projects
-            <ArrowRightIcon className="h-4 w-4" />
+            <ArrowRightIcon className="arrow-nudge h-4 w-4" />
           </Link>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </section>
 
       <section className="border-b-2 border-ink bg-sage-soft px-4 py-12 sm:px-6 md:px-8 md:py-16">
         <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <div>
+          <div data-reveal>
             <SectionLabel>Level 02 — About</SectionLabel>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               A scientist who designs, and a designer who ships.
@@ -188,9 +226,10 @@ export default function HomePage() {
                 >
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
-                    <span className="font-display block text-2xl leading-none font-bold">
-                      {stat.value}
-                    </span>
+                    <AnimatedStat
+                      value={stat.value}
+                      className="font-display block text-2xl leading-none font-bold"
+                    />
                     <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-ink-soft">
                       {stat.label}
                     </span>
@@ -204,14 +243,18 @@ export default function HomePage() {
 
             <Link
               href="/about"
-              className="mt-7 inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline"
+              className="group mt-7 inline-flex items-center gap-1.5 text-sm font-bold underline-offset-4 hover:underline"
             >
               Read the full story
-              <ArrowRightIcon className="h-4 w-4" />
+              <ArrowRightIcon className="arrow-nudge h-4 w-4" />
             </Link>
           </div>
 
-          <PixelWindow title="Training log" tone="sage">
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
+            <PixelWindow title="Training log" tone="sage">
             <p className="font-pixel text-[9px] tracking-[0.14em] uppercase text-ink-soft">
               Education
             </p>
@@ -248,12 +291,16 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-          </PixelWindow>
+            </PixelWindow>
+          </div>
         </div>
       </section>
 
       <section className="bg-ink px-4 py-14 text-cream sm:px-6 md:px-8 md:py-16">
-        <div className="grid items-center gap-8 md:grid-cols-[1.4fr_auto]">
+        <div
+          className="grid items-center gap-8 md:grid-cols-[1.4fr_auto]"
+          data-reveal
+        >
           <div>
             <p className="font-pixel text-[10px] tracking-[0.2em] uppercase text-pink">
               Level 03 — New quest
@@ -270,10 +317,10 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/freelance"
-              className="press inline-flex items-center gap-2 rounded-full border-2 border-ink bg-pink px-5 py-3 text-sm font-bold text-ink shadow-[5px_5px_0_0_#faf8f2] focus-visible:outline-cream"
+              className="press group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-pink px-5 py-3 text-sm font-bold text-ink shadow-[5px_5px_0_0_#faf8f2] focus-visible:outline-cream"
             >
               Request a project
-              <ArrowUpRightIcon className="h-4 w-4" />
+              <ArrowUpRightIcon className="arrow-nudge h-4 w-4" />
             </Link>
             <a
               href={`mailto:${site.email}`}

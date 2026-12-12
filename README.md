@@ -182,9 +182,11 @@ not contain them:
 - GitHub repository links for **JASMINE** and the **mental-health analysis**
   (Manara and ACR already link to their public repos)
 - Documentation links / write-ups for all projects
-- A profile photo — drop a square image in `public/` and replace the
-  `PixelAvatar` component usage
 - The optional **CV PDF**: add it to `public/` and link it from the About page
+
+The profile photo lives at `public/profile/leen-graduation.jpg` and is used on
+the home player card and the About page. Replace that file (keeping the name)
+to swap the portrait.
 
 Search for `null` in `content/projects.ts` to find every missing link.
 

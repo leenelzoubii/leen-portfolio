@@ -63,7 +63,7 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-sage-soft",
+                "nav-link rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-sage-soft",
                 isActive(item.href) && "bg-sage-soft",
               )}
             >
@@ -105,41 +105,50 @@ export function SiteHeader() {
 
       <div
         id="mobile-nav"
-        hidden={!open}
-        className="border-t-2 border-ink bg-cream px-4 pb-5 pt-3 sm:px-6 lg:hidden"
+        inert={!open}
+        className={cn(
+          "grid overflow-hidden border-ink bg-cream transition-[grid-template-rows,opacity] duration-300 ease-out lg:hidden",
+          open
+            ? "grid-rows-[1fr] border-t-2 opacity-100"
+            : "grid-rows-[0fr] opacity-0",
+        )}
       >
-        <nav aria-label="Mobile" className="flex flex-col">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "flex items-center justify-between border-b border-line py-3 text-base font-semibold",
-                isActive(item.href) && "text-pink-deep",
-              )}
-            >
-              {item.label}
-              <ArrowUpRightIcon className="h-4 w-4 opacity-50" />
-            </Link>
-          ))}
-          <Link
-            href="/"
-            className="flex items-center justify-between border-b border-line py-3 text-base font-semibold"
-          >
-            Home
-            <ArrowUpRightIcon className="h-4 w-4 opacity-50" />
-          </Link>
-        </nav>
-        <div className="mt-4 flex items-center justify-between">
-          <SocialIcons />
-          <Link
-            href="/freelance"
-            className="press inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-pink px-4 py-2 text-sm font-bold shadow-pixel-sm"
-          >
-            Start a project
-            <ArrowUpRightIcon className="h-4 w-4" />
-          </Link>
+        <div className="min-h-0 overflow-hidden">
+          <div className="px-4 pb-5 pt-3 sm:px-6">
+            <nav aria-label="Mobile" className="flex flex-col">
+              {NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn(
+                    "flex items-center justify-between border-b border-line py-3 text-base font-semibold",
+                    isActive(item.href) && "text-pink-deep",
+                  )}
+                >
+                  {item.label}
+                  <ArrowUpRightIcon className="h-4 w-4 opacity-50" />
+                </Link>
+              ))}
+              <Link
+                href="/"
+                className="flex items-center justify-between border-b border-line py-3 text-base font-semibold"
+              >
+                Home
+                <ArrowUpRightIcon className="h-4 w-4 opacity-50" />
+              </Link>
+            </nav>
+            <div className="mt-4 flex items-center justify-between">
+              <SocialIcons />
+              <Link
+                href="/freelance"
+                className="press inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-pink px-4 py-2 text-sm font-bold shadow-pixel-sm"
+              >
+                Start a project
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </header>

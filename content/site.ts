@@ -275,6 +275,7 @@ export const languages = [
   { name: "Arabic", level: "Native", detail: "First language" },
 ];
 
-// Profile photo is not provided yet — components render a pixel-art avatar
-// placeholder until an image is added to /public/profile.
-export const profileImage: string | null = null;
+// Profile photo: graduation portrait (JUST, 2026).
+export const profileImage = "/profile/leen-graduation.jpg" as const;
+export const profileImageAlt =
+  "Leen El Zoubi at her graduation, wearing a JUST gown and holding her diploma";

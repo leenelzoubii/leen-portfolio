@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
+import { AnimatedStat } from "@/components/animated-stat";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -93,36 +95,54 @@ export default async function ProjectPage({
       </div>
 
       <header className="paper-grid border-b-2 border-ink px-4 py-10 sm:px-6 md:px-8 md:py-14">
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          className="hero-in flex flex-wrap items-center gap-2"
+          style={{ animationDelay: "0ms" }}
+        >
           <SectionLabel>Mission {project.index}</SectionLabel>
           <span className="text-[11px] font-semibold tracking-wide text-ink-soft uppercase">
             {project.category}
           </span>
         </div>
 
-        <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.02] font-bold tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]">
+        <h1
+          className="hero-in mt-4 max-w-3xl font-display text-4xl leading-[1.02] font-bold tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]"
+          style={{ animationDelay: "70ms" }}
+        >
           {project.title}
         </h1>
-        <p className="mt-2 max-w-2xl text-lg font-semibold text-ink-soft">
+        <p
+          className="hero-in mt-2 max-w-2xl text-lg font-semibold text-ink-soft"
+          style={{ animationDelay: "120ms" }}
+        >
           {project.subtitle}
         </p>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
+        <p
+          className="hero-in mt-4 max-w-2xl text-base leading-relaxed text-ink-soft"
+          style={{ animationDelay: "170ms" }}
+        >
           {project.summary}
         </p>
 
-        <p className="mt-4 font-pixel text-[9px] tracking-[0.14em] uppercase text-ink-soft">
+        <p
+          className="hero-in mt-4 font-pixel text-[9px] tracking-[0.14em] uppercase text-ink-soft"
+          style={{ animationDelay: "220ms" }}
+        >
           {project.period ?? "Date not listed in CV"}
         </p>
 
         {project.metrics.length > 0 && (
-          <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl
+            className="hero-in mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4"
+            style={{ animationDelay: "260ms" }}
+          >
             {project.metrics.map((metric) => (
               <div
                 key={metric.label}
                 className="rounded-lg border-2 border-ink bg-paper px-3 py-3"
               >
                 <dd className="font-display text-2xl leading-none font-bold">
-                  {metric.value}
+                  <AnimatedStat value={metric.value} />
                 </dd>
                 <dt className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
                   {metric.label}
@@ -132,7 +152,10 @@ export default async function ProjectPage({
           </dl>
         )}
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div
+          className="hero-in mt-7 flex flex-wrap items-center gap-3"
+          style={{ animationDelay: "300ms" }}
+        >
           {project.links.demo ? (
             <PillLink href={project.links.demo} variant="pink">
               Live demo
@@ -162,7 +185,7 @@ export default async function ProjectPage({
 
       <div className="grid gap-10 px-4 py-10 sm:px-6 md:px-8 md:py-14 lg:grid-cols-[1fr_320px] lg:gap-14">
         <div className="space-y-10">
-          <section aria-labelledby="overview-heading">
+          <section aria-labelledby="overview-heading" data-reveal>
             <SectionLabel tone="sage">Overview</SectionLabel>
             <h2
               id="overview-heading"
@@ -177,7 +200,7 @@ export default async function ProjectPage({
             </div>
           </section>
 
-          <section aria-labelledby="highlights-heading">
+          <section aria-labelledby="highlights-heading" data-reveal>
             <SectionLabel>Highlights</SectionLabel>
             <h2
               id="highlights-heading"
@@ -195,7 +218,7 @@ export default async function ProjectPage({
             </ul>
           </section>
 
-          <section aria-labelledby="stack-heading">
+          <section aria-labelledby="stack-heading" data-reveal>
             <SectionLabel tone="sage">Stack</SectionLabel>
             <h2
               id="stack-heading"
@@ -235,6 +258,7 @@ export default async function ProjectPage({
             id="documentation"
             aria-labelledby="documentation-heading"
             className="scroll-mt-24"
+            data-reveal
           >
             <SectionLabel tone="pink">Documentation</SectionLabel>
             <h2
@@ -260,7 +284,11 @@ export default async function ProjectPage({
           </section>
         </div>
 
-        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+        <aside
+          className="space-y-5 lg:sticky lg:top-24 lg:self-start"
+          data-reveal
+          style={{ "--reveal-delay": "120ms" } as CSSProperties}
+        >
           <PixelWindow title="Mission file" tone="cream" contentClassName="p-4">
             <dl className="space-y-2.5 text-sm">
               <div className="flex justify-between gap-3">

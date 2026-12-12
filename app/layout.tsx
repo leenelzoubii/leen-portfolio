@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Silkscreen, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { BackToTop } from "@/components/back-to-top";
+import { PageTransition } from "@/components/page-transition";
+import { ScrollAnimations } from "@/components/scroll-animations";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
@@ -79,20 +83,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${silkscreen.variable} font-sans text-ink`}
       >
+        {/* Enables JS-only motion styles. Without JS every section stays visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add('js')`,
+          }}
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <ScrollProgress />
+        <ScrollAnimations />
         <div className="page-frame flex min-h-screen flex-col">
           <SiteHeader />
           <main id="main" className="flex-1">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
           <SiteFooter />
         </div>
+        <BackToTop />
       </body>
     </html>
   );
