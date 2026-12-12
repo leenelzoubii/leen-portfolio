@@ -144,10 +144,14 @@ export function FreelanceForm() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       setStatus("error");
+      const message =
+        error instanceof Error ? error.message : "Something went wrong.";
+      // A missing endpoint (static mirror) or an unconfigured deployment can
+      // never deliver the request, so always point at the email fallback.
       setServerMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
+        message === "The request could not be sent. Please try again in a moment."
+          ? `The request could not be sent. Please email me directly at ${site.email}.`
+          : message,
       );
     }
   }
