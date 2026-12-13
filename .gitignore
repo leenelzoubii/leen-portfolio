@@ -28,3 +28,6 @@ npm-debug.log*
 
 # static-mirror build helper
 .pages-stash
+
+.vercel
+.env*

@@ -69,7 +69,7 @@ export default function AboutPage() {
           </div>
 
           <div
-            className="hero-in relative mx-auto w-full max-w-sm lg:mx-0"
+            className="hero-in relative mx-auto w-full max-w-[272px] lg:mx-0"
             style={{ animationDelay: "200ms" }}
           >
             <span
@@ -99,35 +99,35 @@ export default function AboutPage() {
 
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <ProfilePhoto
-                  sizes="(min-width: 1024px) 380px, 90vw"
+                  sizes="272px"
                   priority
-                  position="50% 20%"
+                  position="50% 22%"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent p-4 pt-12">
-                  <p className="font-display text-xl leading-tight font-bold text-cream">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent p-3 pt-10">
+                  <p className="font-display text-lg leading-tight font-bold text-cream">
                     {site.name}
                   </p>
-                  <p className="text-xs font-semibold tracking-wide text-cream/85 uppercase">
+                  <p className="text-[10px] font-semibold tracking-wide text-cream/85 uppercase">
                     {site.role}
                   </p>
                 </div>
               </div>
 
-              <div className="p-4">
-                <dl className="grid grid-cols-2 gap-3">
+              <div className="p-3.5">
+                <dl className="grid grid-cols-2 gap-2.5">
                   {site.stats.map((stat) => (
                     <div key={stat.label}>
-                      <dt className="text-[10px] font-semibold tracking-wide text-ink-soft uppercase">
+                      <dt className="text-[9px] font-semibold tracking-wide text-ink-soft uppercase">
                         {stat.label}
                       </dt>
-                      <dd className="font-display text-xl font-bold">
+                      <dd className="font-display text-lg font-bold">
                         <AnimatedStat value={stat.value} />
                       </dd>
                     </div>
                   ))}
                 </dl>
 
-                <p className="mt-4 flex items-center gap-2 rounded-md border border-ink/25 bg-sage-soft px-2.5 py-2 text-xs font-semibold">
+                <p className="mt-3 flex items-center gap-2 rounded-md border border-ink/25 bg-sage-soft px-2 py-1.5 text-[11px] font-semibold">
                   <span
                     aria-hidden="true"
                     className="availability-dot h-2 w-2 rounded-full bg-mint"

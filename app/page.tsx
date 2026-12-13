@@ -114,8 +114,8 @@ export default function HomePage() {
 
               <PixelWindow title="Player card" tone="pink">
                 <div className="flex items-center gap-4">
-                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-ink shadow-pixel-sm">
-                    <ProfilePhoto sizes="96px" priority position="50% 24%" />
+                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 border-ink shadow-pixel-sm">
+                    <ProfilePhoto sizes="80px" priority position="50% 24%" />
                   </div>
                   <div>
                     <p className="font-pixel text-[9px] tracking-[0.14em] uppercase text-ink-soft">
